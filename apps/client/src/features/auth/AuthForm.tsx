@@ -1,12 +1,33 @@
-import React from "react";
+import React, { useState } from "react";
 
-import { Link } from "react-router";
+import Button from "@shared/components/Button";
 
-import { ROLES } from "@packages/models/auth";
+import { ROLES, useUser  } from "@entities/user"
+import { useNavigate } from "react-router";
+
+import type { Role } from "@packages/contracts";
 
 const AuthForm = (): React.JSX.Element => {
+
+    const navigate = useNavigate();
+
+    const login = useUser((state) => state.login);
+
+    const [selectedRole, setSelectedRole] = useState<Role>("guest");
+
+    const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        login(selectedRole);
+
+        navigate("/main");
+    }
+
     return (
-        <form className="w-[min(420px,100%)] p-8.75 flex flex-col gap-3 rounded-(--radius-card) shadow-(--shadow-card) bg-(--color-surface)">
+        <form 
+            onSubmit={submitForm}
+            className="w-[min(420px,100%)] p-8.75 flex flex-col gap-3 rounded-(--radius-card) shadow-(--shadow-card) bg-(--color-surface)"
+        >
             <h1 className="h1">
                 Авторизация
             </h1>
@@ -17,7 +38,12 @@ const AuthForm = (): React.JSX.Element => {
 
             <div className="flex flex-col gap-2.5">
                 <label htmlFor="roleSelect" className="text-[.8rem] font-bold">Выберите роль</label>
-                <select id="roleSelect" className="p-2.5 rounded-(--radius-input) outline-none border border-(--color-border) text-(--color-text-secondary) focus:border-(--color-primary)">
+                <select 
+                    id="roleSelect"
+                    value={selectedRole}
+                    onChange={(event) => setSelectedRole(event.target.value as Role)}
+                    className="p-2.5 rounded-(--radius-input) outline-none border border-(--color-border) text-(--color-text-secondary) focus:border-(--color-primary)"
+                >
                     {
                         Object.entries(ROLES).map(([value, label]) => (
                             <option key={value} value={value}>{label}</option>
@@ -25,9 +51,12 @@ const AuthForm = (): React.JSX.Element => {
                     }
                 </select>
                 
-                <Link to="/main" type="submit" className="px-3.75 py-2.75 text-[.9rem] text-(--color-primary-foreground) rounded-(--radius-button) bg-(--color-primary) transition-[filter] duration-100 ease-linear hover:brightness-95">
+                <Button 
+                    type="submit" 
+                    variant="primary"
+                >
                     Войти в систему
-                </Link>
+                </Button>
             </div>
         </form>
     );
