@@ -1,10 +1,9 @@
 import React from "react";
 import Button from "../Button";
-
 import Input from "../Input";
 
 type TableControlsProps = {
-    onAdd: () => void;
+    onAdd?: () => void;
 }
 
 const TableControls = ({ onAdd }: TableControlsProps): React.JSX.Element => {
@@ -33,13 +32,16 @@ const TableControls = ({ onAdd }: TableControlsProps): React.JSX.Element => {
                         Печать
                     </Button>
 
-                    <Button
-                        type="button"
-                        onClick={onAdd}
-                        variant="primary"
-                    >
-                        + Добавить
-                    </Button>
+                    {
+                        onAdd && 
+                        <Button
+                            type="button"
+                            onClick={onAdd}
+                            variant="primary"
+                        >
+                            + Добавить
+                        </Button>
+                    }
                 </div>
             </div>
 

@@ -10,10 +10,15 @@ import type { Client } from "@entities/client/model/types";
 import { clients, columns } from "@entities/client/model/static";
 import ClientForm from "@features/manage-client";
 import type { ClientFormValues } from "@features/manage-client/model/types";
+import { usePermissions } from "@entities/user";
 
 const ClientsPage = (): React.JSX.Element => {
 
     const { openAdd, modal, openEdit, close } = useCrudModal<Client>();
+
+    const canDelete = usePermissions("delete");
+    const canCreate = usePermissions("create");
+    const canUpdate = usePermissions("update");
 
     const onSubmit = (clientValues: ClientFormValues) => {
         if (!modal) return;
@@ -34,19 +39,25 @@ const ClientsPage = (): React.JSX.Element => {
     const rowActions = (client: Client) => {
         return (
             <div className="pr-2 inline-flex gap-2">
-                <Button
-                    onClick={() => openEdit(client)}
-                    className="text-(--color-primary)"
-                    variant="ghost"
-                >
-                        Изменить
-                </Button>
-                <Button 
-                    variant="ghost"
-                    className="text-(--color-danger)"
-                >
-                    Удалить
-                </Button>
+                {
+                    canUpdate &&
+                    <Button
+                        onClick={() => openEdit(client)}
+                        className="text-(--color-primary)"
+                        variant="ghost"
+                    >
+                            Изменить
+                    </Button>
+                }
+                {
+                    canDelete && 
+                    <Button 
+                        variant="ghost"
+                        className="text-(--color-danger)"
+                    >
+                        Удалить
+                    </Button>
+                }
             </div>
         )
     }
@@ -56,7 +67,7 @@ const ClientsPage = (): React.JSX.Element => {
             <h1 className="h1 mb-6">Клиенты</h1>
 
             <TableControls 
-                onAdd={openAdd}
+                onAdd={canCreate ? openAdd : undefined}
             />
 
             <Modal
@@ -80,7 +91,7 @@ const ClientsPage = (): React.JSX.Element => {
 
                 getRowKey={getRowKey}
 
-                actions={rowActions}
+                actions={canUpdate || canDelete ? rowActions : undefined}
             />
         </>
     );
