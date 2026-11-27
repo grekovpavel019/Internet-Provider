@@ -7,6 +7,7 @@ import "./styles/variables.css"
 import "./styles/utility.css"
 import "./styles/index.css"
 
+import PublicLayout from "./layouts/PublicLayout";
 import AuthPage from "@pages/AuthPage";
 
 import ProtectedLayout from "./layouts/ProtectedLayout";
@@ -19,7 +20,9 @@ const App = (): React.JSX.Element => {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/" element={ <AuthPage />} />
+                <Route element={ <PublicLayout /> }>
+                    <Route path="/" element={ <AuthPage />} />
+                </Route>
                 
                 <Route element={ <ProtectedLayout /> } >
                     <Route element={ <MainLayout /> }>

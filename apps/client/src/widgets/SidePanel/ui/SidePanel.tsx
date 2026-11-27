@@ -2,9 +2,16 @@ import React from "react";
 
 import { navigation } from "@shared/config/navigation";
 
+import { useUser } from "@entities/user";
+
+import Button from "@shared/components/Button";
+
 import { Link, NavLink } from "react-router";
 
 const SidePanel = (): React.JSX.Element => {
+
+    const logout = useUser((state) => state.logout);
+
     return (
         <aside className="w-60 flex flex-col shrink-0 bg-(--color-sidebar) text-(--color-sidebar-text)">
             <Link to="/main" className="p-6.25 flex items-center gap-4 outline-none">
@@ -48,7 +55,13 @@ const SidePanel = (): React.JSX.Element => {
             </nav>
 
             <div className="px-5 py-4.5 border-t border-(--color-secondary-hover)">
-                <Link to="/" className="hover:underline">Выйти из системы</Link>
+                <Button 
+                    onClick={logout}
+                    variant="ghost"
+                    className="hover:underline"
+                >
+                    Выйти из системы
+                </Button>
             </div>
         </aside>
     );
