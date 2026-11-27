@@ -26,7 +26,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/LoginResponse"
+                                    "$ref": "#/components/schemas/AuthResponse"
                                 }
                             }
                         }
@@ -53,8 +53,77 @@
                     }
                 }
             }
+        },
+
+        "/api/auth/logout": {
+            "post": {
+                "summary": "Выход из приложения",
+                "operationId": "logout",
+                "tags": ["Auth"],
+                "responses": {
+                    "204": {
+                        "description": "Выход выполнен успешно"
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        "/api/auth/me": {
+            "get": {
+                "summary": "Получение текущего пользователя",
+                "operationId": "getMe",
+                "tags": ["Auth"],
+                "security": [
+                    {
+                        "SessionAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Информация о текущем пользователе получена",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AuthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Отсутствует действительная сессия",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
+
     "components": {
         "schemas": {
             "Role": {
@@ -72,7 +141,7 @@
                 "required": ["role"]
             },
 
-            "LoginResponse": {
+            "AuthResponse": {
                 "type": "object",
                 "properties": {
                     "role": {
@@ -90,6 +159,14 @@
                     }
                 },
                 "required": ["message"]
+            }
+        },
+
+        "securitySchemes": {
+            "SessionAuth": {
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "sessionId"
             }
         }
     }
