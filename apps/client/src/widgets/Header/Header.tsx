@@ -2,9 +2,13 @@ import React from "react";
 
 import { useLocation } from "react-router";
 
+import { ROLES, useUser } from "@entities/user";
+
 import { navigation } from "@shared/config/navigation";
 
 const Header = (): React.JSX.Element => {
+
+    const role = useUser((state) => state.role);
 
     const location = useLocation();
 
@@ -18,7 +22,7 @@ const Header = (): React.JSX.Element => {
     return (
         <header className="px-8 h-17.5 shrink-0 flex items-center justify-between text-(--color-text-secondary) bg-(--color-surface) border-b border-(--color-border-soft)">
             <span>{currentPageLabel}</span>
-            <span>Администратор</span>
+            <span>{role !== null ? ROLES[role] : ""}</span>
         </header>
     );
 };
