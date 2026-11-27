@@ -1,4 +1,4 @@
-import { Permission } from './types';
+import type { Permission } from './types';
 import type { Role } from "../contracts";
 import { ROLE_PERMISSIONS } from './constants';
 
