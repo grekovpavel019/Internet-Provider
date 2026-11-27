@@ -58,6 +58,7 @@ const SidePanel = (): React.JSX.Element => {
                 <Button 
                     onClick={logout}
                     variant="ghost"
+                    type="button"
                     className="hover:underline"
                 >
                     Выйти из системы
