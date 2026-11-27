@@ -9,6 +9,7 @@ import "./styles/index.css"
 
 import AuthPage from "@pages/AuthPage";
 
+import ProtectedLayout from "./layouts/ProtectedLayout";
 import MainLayout from "./layouts/MainLayout";
 import DashboardPage from "@pages/DashboardPage";
 import ReportsPage from "@pages/ReportsPage";
@@ -20,10 +21,12 @@ const App = (): React.JSX.Element => {
             <Routes>
                 <Route path="/" element={ <AuthPage />} />
                 
-                <Route element={ <MainLayout /> }>
-                    <Route path="/main" element={ <DashboardPage /> } />
-                    <Route path="/reports" element={ <ReportsPage /> } />
-                    <Route path="/clients" element={ <ClientsPage /> } />
+                <Route element={ <ProtectedLayout /> } >
+                    <Route element={ <MainLayout /> }>
+                        <Route path="/main" element={ <DashboardPage /> } />
+                        <Route path="/reports" element={ <ReportsPage /> } />
+                        <Route path="/clients" element={ <ClientsPage /> } />
+                    </Route>
                 </Route>
             </Routes>
         </BrowserRouter>
