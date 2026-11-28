@@ -45,6 +45,7 @@ export const useUser = create<UserStore>((set) => ({
     error: null,
 
     initialize: async () => {
+
         try {
             set({ error: null, isLoading: true })
 
