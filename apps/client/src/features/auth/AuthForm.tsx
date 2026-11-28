@@ -3,24 +3,21 @@ import React, { useState } from "react";
 import Button from "@shared/components/Button";
 
 import { ROLES, useUser  } from "@entities/user"
-import { useNavigate } from "react-router";
 
 import type { Role } from "@packages/contracts";
 
 const AuthForm = (): React.JSX.Element => {
 
-    const navigate = useNavigate();
-
     const login = useUser((state) => state.login);
+    const isLoading = useUser((state) => state.isLoading);
+    const error = useUser((state) => state.error);
 
     const [selectedRole, setSelectedRole] = useState<Role>("guest");
 
     const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        login(selectedRole);
-
-        navigate("/main");
+        login({ role: selectedRole });
     }
 
     return (
@@ -41,6 +38,7 @@ const AuthForm = (): React.JSX.Element => {
                 <select 
                     id="roleSelect"
                     value={selectedRole}
+                    disabled={isLoading}
                     onChange={(event) => setSelectedRole(event.target.value as Role)}
                     className="p-2.5 rounded-(--radius-input) outline-none border border-(--color-border) text-(--color-text-secondary) focus:border-(--color-primary)"
                 >
@@ -54,9 +52,12 @@ const AuthForm = (): React.JSX.Element => {
                 <Button 
                     type="submit" 
                     variant="primary"
+                    disabled={isLoading}
                 >
-                    Войти в систему
+                    {isLoading ? "Вход..." : "Войти в систему"}
                 </Button>
+
+                <span className="error-span text-center">{error ? error : ""}</span>
             </div>
         </form>
     );

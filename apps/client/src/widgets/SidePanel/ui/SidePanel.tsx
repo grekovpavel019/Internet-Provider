@@ -11,6 +11,8 @@ import { Link, NavLink } from "react-router";
 const SidePanel = (): React.JSX.Element => {
 
     const logout = useUser((state) => state.logout);
+    const isLoading = useUser((state) => state.isLoading);
+    const error = useUser((state) => state.error);
 
     return (
         <aside className="w-60 flex flex-col shrink-0 bg-(--color-sidebar) text-(--color-sidebar-text)">
@@ -54,15 +56,17 @@ const SidePanel = (): React.JSX.Element => {
                 }
             </nav>
 
-            <div className="px-5 py-4.5 border-t border-(--color-secondary-hover)">
+            <div className="px-5 py-4.5 flex flex-col items-start gap-2 border-t border-(--color-secondary-hover)">
                 <Button 
                     onClick={logout}
                     variant="ghost"
                     type="button"
                     className="hover:underline"
+                    disabled={isLoading}
                 >
-                    Выйти из системы
+                    {isLoading ? "Выход..." : "Выйти из системы"}
                 </Button>
+                <span className="error-span">{error ? error : ""}</span>
             </div>
         </aside>
     );

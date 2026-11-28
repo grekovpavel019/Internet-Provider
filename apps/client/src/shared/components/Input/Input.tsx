@@ -25,7 +25,7 @@ const Input = (props: InputProps): React.JSX.Element => {
             />
             {
                 error ? 
-                    <span className="font-bold text-[0.8rem] text-(--color-danger)">{error}</span>
+                    <span className="error-span">{error}</span>
                     : ""
             }
         </div>

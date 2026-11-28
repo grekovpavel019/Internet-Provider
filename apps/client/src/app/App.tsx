@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import { BrowserRouter, Routes, Route } from "react-router";
 
@@ -16,7 +16,16 @@ import DashboardPage from "@pages/DashboardPage";
 import ReportsPage from "@pages/ReportsPage";
 import ClientsPage from "@pages/ClientsPage";
 
+import { useUser } from "@entities/user";
+
 const App = (): React.JSX.Element => {
+
+    const initialize = useUser((state) => state.initialize);
+
+    useEffect(() => {
+        initialize();
+    }, [initialize]);
+
     return (
         <BrowserRouter>
             <Routes>

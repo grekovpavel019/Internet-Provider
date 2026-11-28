@@ -57,3 +57,9 @@
         margin-bottom: 16px;
     }
 }
+
+@utility error-span {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--color-danger);
+}
