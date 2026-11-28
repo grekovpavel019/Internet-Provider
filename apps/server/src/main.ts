@@ -1,8 +1,9 @@
 import app from "./app.js"
 import { env } from "./config/config.js"
 
-const PORT = Number(env.PORT);
+const PORT = env.PORT;
+const HOST = env.HOST
 
-app.listen(PORT, _ => {
-    console.log(`Сервер запущен на ${PORT} порту`);
+app.listen(PORT, HOST, _ => {
+    console.log(`Сервер запущен на ${HOST}:${PORT}`);
 })
