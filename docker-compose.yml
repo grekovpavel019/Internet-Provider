@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: internet_provider-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: internet_provider
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: internet_provider
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
