@@ -34,7 +34,7 @@ SELECT
         FROM provider.payment
         WHERE payment_date >= date_trunc('month', CURRENT_TIMESTAMP)
         AND payment_date < date_trunc('month', CURRENT_TIMESTAMP) + INTERVAL '1 month'
-    ) monthly_payments;
+    ) AS monthly_payments;
 
 CREATE VIEW provider.v_recent_payments AS
 SELECT
