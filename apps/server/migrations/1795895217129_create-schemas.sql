@@ -2,10 +2,10 @@
 
 CREATE SCHEMA provider;
 CREATE SCHEMA auth;
-CREATE SCHEMA logging;
+CREATE SCHEMA errors;
 
 -- Down Migration
 
-DROP SCHEMA provider;
+DROP SCHEMA errors;
 DROP SCHEMA auth;
-DROP SCHEMA logging;
+DROP SCHEMA provider;
