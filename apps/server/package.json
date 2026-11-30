@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/main.ts",
     "build": "tsc",
-    "start": "node dist/main.js",
+    "start": "node dist/apps/server/src/main.js",
     "migration:create": "node-pg-migrate create --migration-file-language sql",
     "migration:up": "node-pg-migrate up --database-url-var MIGRATION_DATABASE_URL",
     "migration:down": "node-pg-migrate down --database-url-var MIGRATION_DATABASE_URL"

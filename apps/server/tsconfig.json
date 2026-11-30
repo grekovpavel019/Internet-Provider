@@ -2,7 +2,7 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    "rootDir": "./src",
+    "rootDir": "../../",
     "outDir": "./dist",
 
     // Environment Settings
@@ -40,7 +40,8 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
     "paths": {
-        "@packages/*": ["../../packages/*"]
+        "@packages/contracts": ["../../packages/contracts/index.ts"],
+        "@packages/permissions": ["../../packages/permissions/index.ts"]
     }
   },
   
