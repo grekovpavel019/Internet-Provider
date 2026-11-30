@@ -4,7 +4,9 @@ import * as z from "zod";
 const envSchema = z.object({
     PORT: z.coerce.number().int().min(1).max(65535),
     HOST: z.string().min(1),
-    CLIENT_ORIGIN: z.string().min(1)
+    CLIENT_ORIGIN: z.url(),
+    DATABASE_URL: z.url(),
+    SESSION_SECRET: z.string().min(10)
 });
 
 const result = envSchema.safeParse(process.env);

@@ -1,5 +1,6 @@
 import express, { type Express, type Response, type Request } from "express";
 import { env } from "./config/config.js"
+import { sessionMiddleware } from "./config/session.js";
 
 import cors from "cors"
 
@@ -11,6 +12,8 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
+app.use(sessionMiddleware);
 
 app.get("/api/health", (req: Request, res: Response) => {
     res.status(200).json({
