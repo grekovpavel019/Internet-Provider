@@ -1,37 +1,86 @@
-import type { Client, CreateClientRequest, Role, UpdateClientRequest } from "@packages/contracts";
-import { withRoleTransaction } from "../../db/withRoleTransaction.js";
+import type { Request, Response } from "express";
 
-export async function getClients(role: Role): Promise<Client[]> {
-    const result = await withRoleTransaction(role, (client) => {
-        return client.query<Client>(`
-            SELECT * FROM provider.client
-        `);
-    });
+import { createClient, deleteClient, getClient, getClients, updateClient } from "./clients.repository.js";
+import { clientIdSchema, createClientSchema, updateClientSchema } from "./clients.schema.js";
 
-    return result.rows;
+export async function getClientsController(req: Request, res: Response) {
+    const role = req.session.role!;
+    const result = await getClients(role);
+
+    return res.status(200).json(result);
 }
 
-export async function getClient(role: Role, id: Client["id"]): Promise<Client | null> {
-    const result = await withRoleTransaction(role, (client) => {
-        return client.query<Client>(`
-            SELECT * FROM provider.client
-            WHERE id = $1
-        `, [id]);
-    });
+export async function getClientController(req: Request, res: Response) {
+    const role = req.session.role!;
 
-    return result.rows[0] ?? null;
+    const id = clientIdSchema.safeParse(req.params.id);
+
+    if (!id.success) {
+        return res.status(400).json({
+            message: "Неправильный формат id"
+        })
+    }
+
+    const result = await getClient(role, id.data);
+
+    if (!result) return res.status(404).json({ message: "Клиент не найден" });
+
+    return res.status(200).json(result)
 }
 
-export async function createClient(role: Role, data: CreateClientRequest): Promise<void> {
-    await withRoleTransaction(role, (client) => {
-        return client.query(`
-            CALL provider.create_client($1, $2, $3, $4)
-        `, [data.full_name, data.phone, data.email, data.address]);
-    })
+export async function createClientController(req: Request, res: Response) {
+    const role = req.session.role!;
+    
+    const data = createClientSchema.safeParse(req.body);
+
+    if (!data.success) {
+        return res.status(400).json({
+            message: "Неправильные данные клиента"
+        })
+    }
+
+    await createClient(role, data.data);
+
+    res.status(201).end();
 }
 
-export async function updateClient(role: Role, data: UpdateClientRequest): Promise<void> {
-    await withRoleTransaction(role, (client) => {
-        
-    })
+export async function updateClientController(req: Request, res: Response) {
+    const role = req.session.role!;
+
+    const data = updateClientSchema.safeParse(req.body);
+    const id = clientIdSchema.safeParse(req.params.id);
+
+    if (!data.success) {
+        return res.status(400).json({
+            message: "Неправильные данные клиента"
+        })
+    }
+
+    if (!id.success) {
+        return res.status(400).json({
+            message: "Неправильный id клиента"
+        })
+    }
+
+    const result = await updateClient(role, id.data, data.data);
+
+    if (!result) return res.status(404).json({ message: "Клиент не найден" });
+    return res.status(204).end()
+}
+
+export async function deleteClientController(req: Request, res: Response) {
+    const role = req.session.role!;
+
+    const id = clientIdSchema.safeParse(req.params.id);
+
+    if (!id.success) {
+        return res.status(400).json({
+            message: "Неправильный id клиента"
+        })
+    }
+
+    const result = await deleteClient(role, id.data);
+
+    if (!result) return res.status(404).json({ message: "Клиент не найден" });
+    return res.status(204).end()
 }

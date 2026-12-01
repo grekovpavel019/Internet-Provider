@@ -18,7 +18,8 @@ app.use(express.json());
 app.use(sessionMiddleware);
 
 
-app.use("/api/auth", authRouter)
+app.use("/api/auth", authRouter);
+app.use("/api/clients")
 
 app.get("/api/health", (req: Request, res: Response) => {
     res.status(200).json({
