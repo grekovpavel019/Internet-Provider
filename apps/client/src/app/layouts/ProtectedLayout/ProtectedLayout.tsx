@@ -9,17 +9,17 @@ const ProtectedLayout = (): React.JSX.Element => {
     const isInitialized = useUser((state) => state.isInitialized);  
     const error = useUser((state) => state.error);
 
-    // if (!isInitialized) {
-    //     return <div>Загрузка</div>
-    // }
+    if (!isInitialized) {
+        return <div>Загрузка</div>
+    }
 
-    // if (role === null && error !== null) {
-    //     return <div>{error}</div>
-    // }
+    if (role === null && error !== null) {
+        return <div>{error}</div>
+    }
 
-    // if (role === null) {
-    //     return <Navigate to="/" replace />
-    // }
+    if (role === null) {
+        return <Navigate to="/" replace />
+    }
     
     return (
         <Outlet />

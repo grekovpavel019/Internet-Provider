@@ -8,9 +8,11 @@ import {
     getMe
 } from "../api/user";
 
+import { getApiError } from "@shared/api/getApiError";
+
 import axios from "axios";
 
-export const useUser = create<UserStore>((set) => ({
+export const useUser = create<UserStore>((set, get) => ({
     role: null,
     login: async (data) => {
         try {
@@ -20,7 +22,7 @@ export const useUser = create<UserStore>((set) => ({
             set({ role: response.role })
             
         } catch (e) {
-            set({ error: "Ошибка: " + e })
+            set({ error: getApiError(e) })
         } finally {
             set({ isLoading: false })
         }
@@ -34,7 +36,7 @@ export const useUser = create<UserStore>((set) => ({
             set({ role: null });
             
         } catch (e) {
-            set({ error: "Ошибка: " + e });
+            set({ error: getApiError(e) });
         } finally {
             set({ isLoading: false })
         }
@@ -46,6 +48,8 @@ export const useUser = create<UserStore>((set) => ({
 
     initialize: async () => {
 
+        if (get().isInitialized || get().isLoading) return;
+
         try {
             set({ error: null, isLoading: true })
 
@@ -56,7 +60,7 @@ export const useUser = create<UserStore>((set) => ({
             if (axios.isAxiosError(e) && e.response?.status === 401) {
                 set({ role: null });
             } else {
-                set({ error: "Ошибка: " + e });
+                set({ error: getApiError(e) });
             }
         } finally {
             set({ isLoading: false, isInitialized: true })
