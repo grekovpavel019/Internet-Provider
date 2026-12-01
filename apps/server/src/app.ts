@@ -3,6 +3,7 @@ import { env } from "./config/config.js"
 import { sessionMiddleware } from "./config/session.js";
 
 import authRouter from "./modules/auth/auth.routes.js";
+import clientsRouter from "./modules/clients/clients.routes.js";
 
 import cors from "cors"
 
@@ -19,7 +20,7 @@ app.use(sessionMiddleware);
 
 
 app.use("/api/auth", authRouter);
-app.use("/api/clients")
+app.use("/api/clients", clientsRouter)
 
 app.get("/api/health", (req: Request, res: Response) => {
     res.status(200).json({
