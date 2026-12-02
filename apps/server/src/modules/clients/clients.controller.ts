@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { createClient, deleteClient, getClient, getClients, updateClient } from "./clients.repository.js";
+import { createClient, deleteClient, getClient, getClientAddresses, getClients, updateClient } from "./clients.repository.js";
 import { clientIdSchema, createClientSchema, getClientsQuerySchema, updateClientSchema } from "./clients.schema.js";
 
 export async function getClientsController(req: Request, res: Response) {
@@ -91,4 +91,12 @@ export async function deleteClientController(req: Request, res: Response) {
 
     if (!result) return res.status(404).json({ message: "Клиент не найден" });
     return res.status(204).end()
+}
+
+export async function getClientAddressesController(req: Request, res: Response) {
+    const role = req.session.role!;
+
+    const result = await getClientAddresses(role);
+
+    return res.status(200).json(result);
 }

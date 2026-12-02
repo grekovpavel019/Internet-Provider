@@ -71,3 +71,15 @@ export async function deleteClient(role: Role, id: Client["id"]): Promise<boolea
         return result.rowCount === 1;
     });
 }
+
+export async function getClientAddresses(role: Role): Promise<string[]> {
+    return await withRoleTransaction(role, async (client) => {
+        const result = await client.query<Pick<Client, "address">>(`
+            SELECT DISTINCT address
+            FROM provider.client
+            ORDER BY address ASC
+        `);
+
+        return result.rows.map(val => val.address)
+    })
+}
