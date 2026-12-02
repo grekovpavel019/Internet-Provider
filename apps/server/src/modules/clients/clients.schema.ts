@@ -47,3 +47,5 @@ export const getClientsQuerySchema = z.object({
     address: z.string().trim().optional(),
     sortOrder: z.enum(["asc", "desc"]).default("asc")
 });
+
+export type GetClientsQueryData = z.infer<typeof getClientsQuerySchema>;

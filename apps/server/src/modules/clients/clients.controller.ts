@@ -1,11 +1,19 @@
 import type { Request, Response } from "express";
 
 import { createClient, deleteClient, getClient, getClients, updateClient } from "./clients.repository.js";
-import { clientIdSchema, createClientSchema, updateClientSchema } from "./clients.schema.js";
+import { clientIdSchema, createClientSchema, getClientsQuerySchema, updateClientSchema } from "./clients.schema.js";
 
 export async function getClientsController(req: Request, res: Response) {
     const role = req.session.role!;
-    const result = await getClients(role);
+    const query = getClientsQuerySchema.safeParse(req.query);
+
+    if (!query.success) {
+        return res.status(400).json({
+            message: "Неправильный формат запроса"
+        })
+    } 
+
+    const result = await getClients(role, query.data);
 
     return res.status(200).json(result);
 }

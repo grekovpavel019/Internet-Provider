@@ -1,11 +1,18 @@
 import type { Client, CreateClientRequest, Role, UpdateClientRequest } from "@packages/contracts";
 import { withRoleTransaction } from "../../db/withRoleTransaction.js";
+import type { GetClientsQueryData } from "./clients.schema.js";
 
-export async function getClients(role: Role): Promise<Client[]> {
+export async function getClients(
+    role: Role,
+    query: GetClientsQueryData
+): Promise<Client[]> {
     const result = await withRoleTransaction(role, (client) => {
         return client.query<Client>(`
-            SELECT * FROM provider.client;
-        `);
+            SELECT * FROM provider.client
+            WHERE ($1::text IS NULL OR full_name ILIKE '%' || $1 || '%')
+              AND ($2::text IS NULL OR address ILIKE '%' || $2 || '%')
+            ORDER BY id ${query.sortOrder === "desc" ? "DESC" : "ASC"};
+        `, [query.search, query.address]);
     });
 
     return result.rows;
