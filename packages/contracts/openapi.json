@@ -125,35 +125,69 @@
 
         "/api/clients": {
             "get": {
-                "summary": "Получение списка клиентов",
-                "operationId": "getClients",
-                "security": [
-                    {
-                        "SessionAuth": []
+            "summary": "Получение списка клиентов",
+            "operationId": "getClients",
+            "security": [
+                {
+                    "SessionAuth": []
+                }
+            ],
+            "parameters": [
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "Поиск клиента по ФИО",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
                     }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Список клиентов получен",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/Client"
-                                    }
+                },
+                {
+                    "name": "address",
+                    "in": "query",
+                    "description": "Фильтрация клиентов по адресу",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "description": "Направление сортировки по ID",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": ["asc", "desc"],
+                        "default": "asc"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Список клиентов получен",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Client"
                                 }
                             }
                         }
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/Unauthorized"
-                    },
-                    "500": {
-                        "$ref": "#/components/responses/InternalServerError"
                     }
+                },
+                "400": {
+                    "$ref": "#/components/responses/BadRequest"
+                },
+                "401": {
+                    "$ref": "#/components/responses/Unauthorized"
+                },
+                "500": {
+                    "$ref": "#/components/responses/InternalServerError"
                 }
-            },
+            }
+        },
             "post": {
                 "summary": "Добавление клиента",
                 "operationId": "createClient",

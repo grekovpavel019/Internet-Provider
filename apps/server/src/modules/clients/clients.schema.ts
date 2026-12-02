@@ -41,3 +41,9 @@ export const updateClientSchema = createClientSchema
         obj => Object.keys(obj).length !== 0,
         "Передан пустой объект"
     );
+
+export const getClientsQuerySchema = z.object({
+    search: z.string().trim().optional(),
+    address: z.string().trim().optional(),
+    sortOrder: z.enum(["asc", "desc"]).default("asc")
+});

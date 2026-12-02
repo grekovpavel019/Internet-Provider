@@ -302,7 +302,14 @@ export interface operations {
     };
     getClients: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Поиск клиента по ФИО */
+                search?: string;
+                /** @description Фильтрация клиентов по адресу */
+                address?: string;
+                /** @description Направление сортировки по ID */
+                sortOrder?: "asc" | "desc";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -318,6 +325,7 @@ export interface operations {
                     "application/json": components["schemas"]["Client"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             500: components["responses"]["InternalServerError"];
         };
