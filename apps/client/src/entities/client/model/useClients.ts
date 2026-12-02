@@ -46,12 +46,9 @@ export function useClients() {
         try {
             await createClient(data);
             await fetchClients();
-            
-            return true;
+            await fetchAddresses();
         } catch (e) {
             setError(getApiError(e));
-
-            return false;
         } finally {
             setIsLoading(false);
         }
@@ -64,6 +61,7 @@ export function useClients() {
         try {
             await updateClient(id, data);
             await fetchClients();
+            await fetchAddresses();
         } catch (e) {
             setError(getApiError(e));
         } finally {
@@ -78,6 +76,7 @@ export function useClients() {
         try {
             await deleteClient(id);
             await fetchClients();
+            await fetchAddresses();
         } catch (e) {
             setError(getApiError(e));
         } finally {
@@ -89,6 +88,10 @@ export function useClients() {
         fetchClients();
         fetchAddresses()
     }, [fetchClients, fetchAddresses]);
+
+    useEffect(() => {
+        fetchAddresses()
+    }, [fetchAddresses]);
 
     return {
         clients,

@@ -381,6 +381,65 @@
                     }
                 }
             }
+        },
+
+        "/api/dashboard": {
+            "get": {
+                "summary": "Получение данных главной страницы",
+                "operationId": "getDashboard",
+                "security": [
+                    {
+                        "SessionAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Данные успешно получены",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DashboardResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            }
+        },
+        "/api/reports": {
+            "get": {
+                "summary": "Получение статистики и отчётов",
+                "operationId": "getReports",
+                "security": [
+                    {
+                        "SessionAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Отчёты успешно получены",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReportsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            }
         }
     },
 
@@ -486,6 +545,128 @@
                     },
                     "address": {
                         "$ref": "#/components/schemas/Client/properties/address"
+                    }
+                }
+            },
+
+            "Statistics": {
+                "type": "object",
+                "required": [
+                    "clients_count",
+                    "payments_count",
+                    "open_requests_count",
+                    "active_contracts_count",
+                    "total_payments",
+                    "monthly_payments"
+                ],
+                "properties": {
+                    "clients_count": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "payments_count": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "open_requests_count": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "active_contracts_count": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "total_payments": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "monthly_payments": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                }
+            },
+            "RecentPayment": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "contract_id",
+                    "payment_date",
+                    "amount"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "contract_id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "payment_date": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "amount": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    }
+                }
+            },
+            "ActiveContractReport": {
+                "type": "object",
+                "required": [
+                    "contract_id",
+                    "tariff_name",
+                    "monthly_fee"
+                ],
+                "properties": {
+                    "contract_id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "tariff_name": {
+                        "type": "string"
+                    },
+                    "monthly_fee": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                }
+            },
+            "DashboardResponse": {
+                "type": "object",
+                "required": [
+                    "statistics",
+                    "recentPayments"
+                ],
+                "properties": {
+                    "statistics": {
+                        "$ref": "#/components/schemas/Statistics"
+                    },
+                    "recentPayments": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RecentPayment"
+                        }
+                    }
+                }
+            },
+            "ReportsResponse": {
+                "type": "object",
+                "required": [
+                    "statistics",
+                    "activeContracts"
+                ],
+                "properties": {
+                    "statistics": {
+                        "$ref": "#/components/schemas/Statistics"
+                    },
+                    "activeContracts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActiveContractReport"
+                        }
                     }
                 }
             }

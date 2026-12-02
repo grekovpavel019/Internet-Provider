@@ -111,6 +111,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Получение данных главной страницы */
+        get: operations["getDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Получение статистики и отчётов */
+        get: operations["getReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -145,6 +179,34 @@ export interface components {
             phone?: components["schemas"]["Client"]["phone"];
             email?: components["schemas"]["Client"]["email"];
             address?: components["schemas"]["Client"]["address"];
+        };
+        Statistics: {
+            clients_count: number;
+            payments_count: number;
+            open_requests_count: number;
+            active_contracts_count: number;
+            total_payments: number;
+            monthly_payments: number;
+        };
+        RecentPayment: {
+            id: number;
+            contract_id: number;
+            /** Format: date-time */
+            payment_date: string;
+            amount: number;
+        };
+        ActiveContractReport: {
+            contract_id: number;
+            tariff_name: string;
+            monthly_fee: number;
+        };
+        DashboardResponse: {
+            statistics: components["schemas"]["Statistics"];
+            recentPayments: components["schemas"]["RecentPayment"][];
+        };
+        ReportsResponse: {
+            statistics: components["schemas"]["Statistics"];
+            activeContracts: components["schemas"]["ActiveContractReport"][];
         };
     };
     responses: {
@@ -472,6 +534,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": string[];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getDashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные успешно получены */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardResponse"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getReports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Отчёты успешно получены */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportsResponse"];
                 };
             };
             401: components["responses"]["Unauthorized"];

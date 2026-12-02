@@ -1,5 +1,22 @@
 export type { Role, LoginRequest, AuthResponse } from "./types/auth";
 
-export type { Client, CreateClientRequest, UpdateClientRequest, GetClientsQuery } from "./types/client"
+export type {
+    Client,
+    CreateClientRequest,
+    UpdateClientRequest,
+    GetClientsQuery
+} from "./types/client";
 
 export type { ErrorResponse } from "./types/common";
+
+export type { Statistics } from "./types/statistics";
+
+export type {
+    RecentPayment,
+    DashboardResponse
+} from "./types/dashboard";
+
+export type {
+    ActiveContractReport,
+    ReportsResponse
+} from "./types/report";
