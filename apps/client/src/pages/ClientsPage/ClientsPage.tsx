@@ -17,7 +17,7 @@ import type { TableControlsValues } from "@shared/components/TableControls/Table
 
 const ClientsPage = (): React.JSX.Element => {
 
-    const { clients, error, isLoading, addClient, editClient, removeClient, setQuery } = useClients()
+    const { clients, error, isLoading, addClient, editClient, removeClient, setQuery, addresses } = useClients()
 
     const { openAdd, modal, openEdit, close } = useCrudModal<Client>();
 
@@ -85,7 +85,7 @@ const ClientsPage = (): React.JSX.Element => {
             <TableControls 
                 onAdd={canCreate ? openAdd : undefined}
                 onApply={handleApply}
-                filterOptions={[]}
+                filterOptions={addresses.map((address) => ({ label: address, value: address}))}
             />
 
             <Modal

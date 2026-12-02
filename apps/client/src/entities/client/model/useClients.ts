@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Client, CreateClientRequest, UpdateClientRequest } from "@packages/contracts";
-import { getClients, createClient, updateClient, deleteClient } from "../api/client";
+import { getClients, createClient, updateClient, deleteClient, getClientAddresses } from "../api/client";
 import { getApiError } from "@shared/api/getApiError";
 import type { GetClientsQuery } from "@packages/contracts";
 
 export function useClients() {
     const [clients, setClients] = useState<Client[]>([]);
+    const [addresses, setAddresses] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [query, setQuery] = useState<GetClientsQuery>();
@@ -22,7 +23,21 @@ export function useClients() {
         } finally {
             setIsLoading(false);
         }
-    }, [query])
+    }, [query]);
+
+    const fetchAddresses = useCallback(async () => {
+        setError(null);
+        setIsLoading(true);
+
+        try {
+            const result = await getClientAddresses();
+            setAddresses(result);
+        } catch (e) {
+            setError(getApiError(e));
+        } finally {
+            setIsLoading(false);
+        }
+    }, [])
 
     const addClient = async (data: CreateClientRequest) => {
         setError(null);
@@ -72,7 +87,8 @@ export function useClients() {
 
     useEffect(() => {
         fetchClients();
-    }, [fetchClients]);
+        fetchAddresses()
+    }, [fetchClients, fetchAddresses]);
 
     return {
         clients,
@@ -83,6 +99,7 @@ export function useClients() {
         editClient,
         removeClient,
         query,
-        setQuery
+        setQuery,
+        addresses
     }
 }

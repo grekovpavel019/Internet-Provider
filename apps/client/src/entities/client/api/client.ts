@@ -26,3 +26,9 @@ export async function updateClient(id: Client["id"], data: UpdateClientRequest):
 export async function deleteClient(id: Client["id"]): Promise<void> {
     await httpClient.delete(`/api/clients/${id}`);
 }
+
+export async function getClientAddresses(): Promise<string[]> {
+    const response = await httpClient.get("/api/clients/addresses");
+    
+    return response.data;
+}
