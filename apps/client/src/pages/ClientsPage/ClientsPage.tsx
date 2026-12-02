@@ -6,13 +6,17 @@ import Modal from "@shared/components/Modal";
 import { useCrudModal } from "@shared/components/Modal/model/useCrudModal";
 import Button from "@shared/components/Button";
 
-import type { Client } from "@entities/client/model/types";
-import { clients, columns } from "@entities/client/model/static";
+import type { Client } from "@packages/contracts";
+import { columns } from "@entities/client/model/static";
 import ClientForm from "@features/manage-client";
 import type { ClientFormValues } from "@features/manage-client/model/types";
 import { usePermissions } from "@entities/user";
 
+import { useClients } from "@entities/client/model/useClients";
+
 const ClientsPage = (): React.JSX.Element => {
+
+    const { clients, error, isLoading, addClient, editClient, removeClient } = useClients()
 
     const { openAdd, modal, openEdit, close } = useCrudModal<Client>();
 
@@ -20,15 +24,17 @@ const ClientsPage = (): React.JSX.Element => {
     const canCreate = usePermissions("create");
     const canUpdate = usePermissions("update");
 
-    const onSubmit = (clientValues: ClientFormValues) => {
+    const onSubmit = async (clientValues: ClientFormValues) => {
         if (!modal) return;
 
         if (modal.type === "add") {
-            console.log("Добавлен", clientValues);
+            await addClient(clientValues);
+            close();
         }
 
         if (modal.type === "edit") {
-            console.log("Изменен", modal.item.id, clientValues)
+            await editClient(modal.item.id, clientValues)
+            close();
         }
     }
 
@@ -54,6 +60,7 @@ const ClientsPage = (): React.JSX.Element => {
                     <Button 
                         variant="ghost"
                         className="text-(--color-danger)"
+                        onClick={() => removeClient(client.id)}
                     >
                         Удалить
                     </Button>
@@ -85,14 +92,25 @@ const ClientsPage = (): React.JSX.Element => {
                 }
             </Modal>
 
-            <DataTable 
-                columns={columns}
-                data={clients}
+            {error && (
+                <div className="flex justify-center items-center text-(--color-danger) mb-4">
+                    {error}
+                </div>
+            )}
 
-                getRowKey={getRowKey}
-
-                actions={canUpdate || canDelete ? rowActions : undefined}
-            />
+            {
+                isLoading ? 
+                ( <div className="flex justify-center items-center">Загрузка клиентов...</div> ) 
+                : (
+                    <DataTable 
+                        columns={columns}
+                        data={clients}
+                        getRowKey={getRowKey}
+                        actions={canUpdate || canDelete ? rowActions : undefined}
+                    />
+                )
+            }
+            
         </>
     );
 };
