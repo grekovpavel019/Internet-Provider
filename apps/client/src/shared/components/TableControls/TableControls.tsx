@@ -2,18 +2,35 @@ import React from "react";
 import Button from "../Button";
 import Input from "../Input";
 
-type TableControlsProps = {
-    onAdd?: () => void;
+export type TableControlsValues = {
+    search: string;
+    filter: string;
+    sort: string;
 }
 
-const TableControls = ({ onAdd }: TableControlsProps): React.JSX.Element => {
+type FilterOption = {
+    label: string;
+    value: string;
+}
+
+type TableControlsProps = {
+    onAdd?: () => void;
+    onApply: (values: TableControlsValues) => void;
+    filterOptions: FilterOption[];
+}
+
+const TableControls = ({ onAdd, onApply, filterOptions }: TableControlsProps): React.JSX.Element => {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const formData = new FormData(event.currentTarget);
 
-        console.log(Object.fromEntries(formData))
+        const search = formData.get("search")?.toString() ?? ""
+        const filter = formData.get("filter")?.toString() ?? ""
+        const sort = formData.get("sort")?.toString() ?? "asc"
+
+        onApply({ search, filter, sort })
     }
 
     return (
@@ -53,8 +70,8 @@ const TableControls = ({ onAdd }: TableControlsProps): React.JSX.Element => {
 
                     <Input 
                         label="Поиск"
-                        id="search"
-                        name="client-search"
+                        id="table-search"
+                        name="search"
                         type="search"
                         placeholder="Поиск..."
                         containerClassName="min-w-50"
@@ -74,8 +91,11 @@ const TableControls = ({ onAdd }: TableControlsProps): React.JSX.Element => {
                             className="h-(--input-height) w-full cursor-pointer rounded-(--radius-input) border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-foreground) outline-none focus:border-(--color-focus) focus:shadow-(--focus-ring)"
                         >
                             <option value="">Все записи</option>
-                            <option value="filter1">Фильтр 1</option>
-                            <option value="filter2">Фильтр 2</option>
+                            {
+                                filterOptions.map(option => (
+                                    <option key={option.value} value={option.value}>{option.label}</option>
+                                ))
+                            }
                         </select>
                     </div>
 
@@ -88,11 +108,10 @@ const TableControls = ({ onAdd }: TableControlsProps): React.JSX.Element => {
                         </label>
                         <select
                             id="table-sort"
-                            defaultValue=""
+                            defaultValue="asc"
                             name="sort"
                             className="h-(--input-height) w-full cursor-pointer rounded-(--radius-input) border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-foreground) outline-none focus:border-(--color-focus) focus:shadow-(--focus-ring)"
                         >
-                            <option value="">По умолчанию</option>
                             <option value="asc">По возрастанию</option>
                             <option value="desc">По убыванию</option>
                         </select>

@@ -13,10 +13,11 @@ import type { ClientFormValues } from "@features/manage-client/model/types";
 import { usePermissions } from "@entities/user";
 
 import { useClients } from "@entities/client/model/useClients";
+import type { TableControlsValues } from "@shared/components/TableControls/TableControls";
 
 const ClientsPage = (): React.JSX.Element => {
 
-    const { clients, error, isLoading, addClient, editClient, removeClient } = useClients()
+    const { clients, error, isLoading, addClient, editClient, removeClient, setQuery } = useClients()
 
     const { openAdd, modal, openEdit, close } = useCrudModal<Client>();
 
@@ -36,6 +37,14 @@ const ClientsPage = (): React.JSX.Element => {
             await editClient(modal.item.id, clientValues)
             close();
         }
+    }
+    
+    const handleApply = (values: TableControlsValues) => {
+        setQuery({ 
+            search: values.search,
+            address: values.filter, 
+            sortOrder: values.sort === "desc" ? "desc" : "asc"
+        });
     }
 
     const getRowKey = (row: Client) => {
@@ -75,6 +84,8 @@ const ClientsPage = (): React.JSX.Element => {
 
             <TableControls 
                 onAdd={canCreate ? openAdd : undefined}
+                onApply={handleApply}
+                filterOptions={[]}
             />
 
             <Modal

@@ -1,8 +1,10 @@
-import type { CreateClientRequest, UpdateClientRequest, Client } from "@packages/contracts";
+import type { CreateClientRequest, UpdateClientRequest, Client, GetClientsQuery } from "@packages/contracts";
 import { httpClient } from "@shared/api";
 
-export async function getClients(): Promise<Client[]> {
-    const response = await httpClient.get<Client[]>("/api/clients");
+export async function getClients(query?: GetClientsQuery): Promise<Client[]> {
+    const response = await httpClient.get<Client[]>("/api/clients", {
+        params: query
+    });
 
     return response.data;
 }

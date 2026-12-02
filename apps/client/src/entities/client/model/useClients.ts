@@ -2,25 +2,27 @@ import { useCallback, useEffect, useState } from "react";
 import type { Client, CreateClientRequest, UpdateClientRequest } from "@packages/contracts";
 import { getClients, createClient, updateClient, deleteClient } from "../api/client";
 import { getApiError } from "@shared/api/getApiError";
+import type { GetClientsQuery } from "@packages/contracts";
 
 export function useClients() {
     const [clients, setClients] = useState<Client[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
+    const [query, setQuery] = useState<GetClientsQuery>();
 
     const fetchClients = useCallback(async () => {
         setError(null);
         setIsLoading(true);
 
         try {
-            const result = await getClients();
+            const result = await getClients(query);
             setClients(result);
         } catch (e) {
             setError(getApiError(e));
         } finally {
             setIsLoading(false);
         }
-    }, [])
+    }, [query])
 
     const addClient = async (data: CreateClientRequest) => {
         setError(null);
@@ -79,6 +81,8 @@ export function useClients() {
         fetchClients,
         addClient,
         editClient,
-        removeClient
+        removeClient,
+        query,
+        setQuery
     }
 }
