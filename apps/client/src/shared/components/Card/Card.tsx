@@ -2,7 +2,7 @@ import React from "react";
 
 type CardProps = {
     label: string;
-    children: string;
+    children: string | React.ReactNode;
     hint?: string;
 }
 

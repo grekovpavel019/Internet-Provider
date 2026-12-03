@@ -4,9 +4,7 @@ import { getDashboard } from "./dashboard.repository.js";
 export async function getDashboardController(req: Request, res: Response) {
     const role = req.session.role!;
 
-    const dashboardPage = getDashboard(role);
+    const dashboardPage = await getDashboard(role);
 
-    return res.status(200).send({
-        dashboardPage
-    });
+    return res.status(200).json(dashboardPage)
 }
