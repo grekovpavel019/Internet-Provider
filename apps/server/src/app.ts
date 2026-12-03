@@ -8,6 +8,7 @@ import clientsRouter from "./modules/clients/clients.routes.js";
 import cors from "cors"
 import dashboardRouter from "./modules/dashboard/dashboard.routers.js";
 import reportsRouter from "./modules/reports/reports.routes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 const app: Express = express();
 
@@ -20,11 +21,12 @@ app.use(express.json());
 
 app.use(sessionMiddleware);
 
-
 app.use("/api/auth", authRouter);
-app.use("/api/clients", clientsRouter),
-app.use("/api/dashboard", dashboardRouter)
-app.use("/api/reports", reportsRouter)
+app.use("/api/clients", clientsRouter);
+app.use("/api/dashboard", dashboardRouter);
+app.use("/api/reports", reportsRouter);
+
+app.use(errorHandler);
 
 app.get("/api/health", (req: Request, res: Response) => {
     res.status(200).json({
