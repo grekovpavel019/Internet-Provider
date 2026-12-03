@@ -1,15 +1,24 @@
 import React from "react";
 
+import type { ActiveContractReport } from "@packages/contracts";
+
 import SimpleList from "@shared/components/SimpleList";
 
-const contracts = [
-    { id: 1, title: "Договор №1", subtitle: "Базовый", value: "450,00 ₽" },
-    { id: 2, title: "Договор №2", subtitle: "Комфорт", value: "650,00 ₽" },
-    { id: 3, title: "Договор №3", subtitle: "Максимум", value: "950,00 ₽" },
-    { id: 4, title: "Договор №4", subtitle: "Гигабит", value: "1 200,00 ₽" },
-];
+type ActiveContractsProps = {
+    activeContracts: ActiveContractReport[]
+}
 
-const ActiveContracts = (): React.JSX.Element => {
+const ActiveContracts = ({ activeContracts }: ActiveContractsProps): React.JSX.Element => {
+
+    const contracts = activeContracts.map((contract) => ({
+        id: contract.contract_id,
+        title: contract.tariff_name,
+        value: contract.monthly_fee.toLocaleString("ru-RU", {
+            style: "currency",
+            currency: "RUB"
+        })
+    }))
+
     return (
         <section className="widget-list">
             <h2>
