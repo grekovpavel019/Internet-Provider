@@ -6,6 +6,7 @@ import authRouter from "./modules/auth/auth.routes.js";
 import clientsRouter from "./modules/clients/clients.routes.js";
 
 import cors from "cors"
+import dashboardRouter from "./modules/dashboard/dashboard.routers.js";
 
 const app: Express = express();
 
@@ -20,7 +21,8 @@ app.use(sessionMiddleware);
 
 
 app.use("/api/auth", authRouter);
-app.use("/api/clients", clientsRouter)
+app.use("/api/clients", clientsRouter),
+app.use("/api/dashboard", dashboardRouter)
 
 app.get("/api/health", (req: Request, res: Response) => {
     res.status(200).json({
