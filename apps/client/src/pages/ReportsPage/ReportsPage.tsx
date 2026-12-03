@@ -8,7 +8,9 @@ const ReportsPage = (): React.JSX.Element => {
         <>
             <h1 className="h1 mb-5">Отчёты</h1>
 
-            <ReportsStats />
+            <ReportsStats 
+                stats={}
+            />
 
             <ActiveContracts />
         </>
