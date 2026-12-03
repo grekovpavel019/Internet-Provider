@@ -440,6 +440,42 @@
                     }
                 }
             }
+        },
+
+        "/api/errors": {
+            "get": {
+                "summary": "Получение журнала ошибок",
+                "tags": ["Errors"],
+                "security": [
+                    {
+                        "SessionAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Журнал ошибок",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ErrorLog"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            }
         }
     },
 
@@ -667,6 +703,31 @@
                         "items": {
                             "$ref": "#/components/schemas/ActiveContractReport"
                         }
+                    }
+                }
+            },
+            "ErrorLog": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "created_at",
+                    "message",
+                    "details"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "details": {
+                        "type": ["string", "null"]
                     }
                 }
             }

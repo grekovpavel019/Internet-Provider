@@ -9,6 +9,7 @@ import cors from "cors"
 import dashboardRouter from "./modules/dashboard/dashboard.routers.js";
 import reportsRouter from "./modules/reports/reports.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import errorsRouter from "./modules/errors/errors.routes.js";
 
 const app: Express = express();
 
@@ -25,8 +26,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/clients", clientsRouter);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/reports", reportsRouter);
-
-app.use(errorHandler);
+app.use("/api/errors", errorsRouter)
 
 app.get("/api/health", (req: Request, res: Response) => {
     res.status(200).json({
@@ -34,5 +34,7 @@ app.get("/api/health", (req: Request, res: Response) => {
         timeStamp: new Date().toISOString()
     })
 })
+
+app.use(errorHandler);
 
 export default app;

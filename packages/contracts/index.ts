@@ -20,3 +20,5 @@ export type {
     ActiveContractReport,
     ReportsResponse
 } from "./types/report";
+
+export type { ErrorLog } from "./types/errors";
