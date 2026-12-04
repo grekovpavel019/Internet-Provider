@@ -22,3 +22,5 @@ export type {
 } from "./types/report";
 
 export type { ErrorLog } from "./types/errors";
+
+export type { Tariff } from "./types/tariff";
