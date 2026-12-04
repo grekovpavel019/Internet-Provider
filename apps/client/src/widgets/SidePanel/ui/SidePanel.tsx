@@ -15,7 +15,7 @@ const SidePanel = (): React.JSX.Element => {
     const error = useUser((state) => state.error);
 
     return (
-        <aside className="w-60 flex flex-col shrink-0 bg-(--color-sidebar) text-(--color-sidebar-text)">
+        <aside className="w-60 flex flex-col shrink-0 bg-(--color-sidebar) text-(--color-sidebar-text) print:hidden">
             <Link to="/main" className="p-6.25 flex items-center gap-4 outline-none">
                 <span className="text-[2rem] text-(--color-primary-hover)">
                     ◉
