@@ -27,5 +27,11 @@ export type { Tariff } from "./types/tariff";
 
 export type {
     Contract,
-    CreateContractRequest
+    CreateContractRequest,
+    UpdateContractRequest
 } from "./types/contract";
+
+export type {
+    DirectoryName,
+    DirectoryRow
+} from "./types/directory";

@@ -17,6 +17,9 @@ import ReportsPage from "@pages/ReportsPage";
 import ClientsPage from "@pages/ClientsPage";
 import ErrorsPage from "@pages/ErrorsPage";
 import TariffsPage from "@pages/TariffsPage";
+import ContractsPage from "@pages/ContractsPage/ContractsPage";
+import DirectoriesPage from "@pages/DirectoryPage";
+import AboutPage from "@pages/AboutPage";
 
 import { useUser } from "@entities/user";
 
@@ -42,6 +45,9 @@ const App = (): React.JSX.Element => {
                         <Route path="/clients" element={ <ClientsPage /> } />
                         <Route path="/tariffs" element={ <TariffsPage /> } />
                         <Route path="/error-logs" element={ <ErrorsPage /> } />
+                        <Route path="/contracts" element={<ContractsPage />} />
+                        <Route path="/directories" element={<DirectoriesPage />} />
+                        <Route path="/about-program" element={<AboutPage />} />
                     </Route>
                 </Route>
             </Routes>

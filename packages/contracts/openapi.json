@@ -572,6 +572,135 @@
                     }
                 }
             }
+        },
+
+        "/api/contracts/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                }
+            ],
+            "patch": {
+                "summary": "Редактирование договора",
+                "tags": ["Contracts"],
+                "security": [{"SessionAuth": []}],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateContractRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Договор изменён"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Удаление договора",
+                "tags": ["Contracts"],
+                "security": [{"SessionAuth": []}],
+                "responses": {
+                    "204": {
+                        "description": "Договор удалён"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            }
+        },
+        "/api/directories/{table}": {
+            "get": {
+                "summary": "Получение данных таблицы",
+                "operationId": "getDirectory",
+                "tags": ["Directories"],
+                "security": [
+                    {
+                        "SessionAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "table",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/components/schemas/DirectoryName"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Данные таблицы получены",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DirectoryRow"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            }
         }
     },
 
@@ -868,7 +997,9 @@
                     "start_date",
                     "contract_information",
                     "tariff_name",
-                    "full_name"
+                    "full_name",
+                    "client_id",
+                    "tariff_id"
                 ],
                 "properties": {
                     "id": {
@@ -887,6 +1018,14 @@
                     },
                     "full_name": {
                         "type": "string"
+                    },
+                    "client_id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "tariff_id": {
+                        "type": "integer",
+                        "minimum": 1
                     }
                 }
             },
@@ -915,6 +1054,49 @@
                         "type": "integer",
                         "minimum": 1
                     }
+                }
+            },
+
+            "UpdateContractRequest": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": false,
+                "properties": {
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "contract_information": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "client_id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "tariff_id": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                }
+            },
+
+            "DirectoryName": {
+                "type": "string",
+                "enum": [
+                    "service",
+                    "connection_type",
+                    "payment_method",
+                    "connection",
+                    "payment",
+                    "support_request",
+                    "contract_service"
+                ]
+            },
+            "DirectoryRow": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": ["string", "number", "boolean", "null"]
                 }
             }
         },

@@ -5,3 +5,6 @@ export type Contract =
 
 export type CreateContractRequest =
     components["schemas"]["CreateContractRequest"];
+
+export type UpdateContractRequest =
+    components["schemas"]["UpdateContractRequest"];
