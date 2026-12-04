@@ -16,6 +16,7 @@ import DashboardPage from "@pages/DashboardPage";
 import ReportsPage from "@pages/ReportsPage";
 import ClientsPage from "@pages/ClientsPage";
 import ErrorsPage from "@pages/ErrorsPage";
+import TariffsPage from "@pages/TariffsPage";
 
 import { useUser } from "@entities/user";
 
@@ -39,6 +40,7 @@ const App = (): React.JSX.Element => {
                         <Route path="/main" element={ <DashboardPage /> } />
                         <Route path="/reports" element={ <ReportsPage /> } />
                         <Route path="/clients" element={ <ClientsPage /> } />
+                        <Route path="/tariffs" element={ <TariffsPage /> } />
                         <Route path="/error-logs" element={ <ErrorsPage /> } />
                     </Route>
                 </Route>
