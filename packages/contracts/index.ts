@@ -24,3 +24,8 @@ export type {
 export type { ErrorLog } from "./types/errors";
 
 export type { Tariff } from "./types/tariff";
+
+export type {
+    Contract,
+    CreateContractRequest
+} from "./types/contract";

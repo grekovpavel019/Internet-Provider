@@ -509,6 +509,69 @@
                     }
                 }
             }
+        },
+        "/api/contracts": {
+            "get": {
+                "summary": "Получение списка договоров",
+                "tags": ["Contracts"],
+                "security": [{"SessionAuth": []}],
+                "responses": {
+                    "200": {
+                        "description": "Список договоров",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Contract"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Создание договора",
+                "tags": ["Contracts"],
+                "security": [{"SessionAuth": []}],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateContractRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Договор создан"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalServerError"
+                    }
+                }
+            }
         }
     },
 
@@ -794,6 +857,63 @@
                     },
                     "description": {
                         "type": ["string", "null"]
+                    }
+                }
+            },
+
+            "Contract": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "start_date",
+                    "contract_information",
+                    "tariff_name",
+                    "full_name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "contract_information": {
+                        "type": "string"
+                    },
+                    "tariff_name": {
+                        "type": "string"
+                    },
+                    "full_name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CreateContractRequest": {
+                "type": "object",
+                "required": [
+                    "start_date",
+                    "contract_information",
+                    "client_id",
+                    "tariff_id"
+                ],
+                "properties": {
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "contract_information": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "client_id": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "tariff_id": {
+                        "type": "integer",
+                        "minimum": 1
                     }
                 }
             }
